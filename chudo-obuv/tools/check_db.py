@@ -7,16 +7,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE_DIR)
 
 from db import DB_NAME, connect
-
-# до шага 1.3 create_db.py ещё нет, поэтому базу создала здесь
-def make_database():
-    conn = connect('postgres')
-    conn.autocommit = True
-    cur = conn.cursor()
-    cur.execute('SELECT 1 FROM pg_database WHERE datname = %s', (DB_NAME,))
-    if cur.fetchone() is None:
-        cur.execute('CREATE DATABASE ' + DB_NAME)
-    conn.close()
+from create_db import make_database
 
 def check_rules(conn):
     cur = conn.cursor()
